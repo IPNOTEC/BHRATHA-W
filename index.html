@@ -30,6 +30,8 @@
   --platform-blue: #0070FF;
   --equity-gold: #FFD700;
   --data-red: #FF4444;
+  --baby-pink: #FFB6C1;
+  --baby-blue: #89CFF0;
 }
 
 * {
@@ -44,6 +46,27 @@ body {
   font-family: 'Space Grotesk', sans-serif;
   letter-spacing: 0.6px;
   overflow-x: hidden;
+}
+
+/* Text Animation */
+@keyframes colorCycle {
+  0% {
+    color: var(--bright-white);
+  }
+  33% {
+    color: var(--baby-blue);
+  }
+  66% {
+    color: var(--baby-pink);
+  }
+  100% {
+    color: var(--bright-white);
+  }
+}
+
+.animated-text {
+  animation: colorCycle 15s ease-in-out infinite;
+  transition: color 3s ease;
 }
 
 /* Story Section Styles */
@@ -88,6 +111,8 @@ body {
   font-size: 1.05rem;
   line-height: 1.9;
   color: #cfcfcf;
+  animation: colorCycle 15s ease-in-out infinite;
+  transition: color 3s ease;
 }
 
 .block {
@@ -106,6 +131,8 @@ body {
   margin-bottom: 1rem;
   font-size: 1rem;
   color: #d0d0d0;
+  animation: colorCycle 15s ease-in-out infinite;
+  transition: color 3s ease;
 }
 
 .blur {
@@ -143,7 +170,7 @@ body {
 }
 
 .excel-header {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(40, 40, 40, 0.95); /* Dark grey header */
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding: 16px 24px;
   font-weight: 600;
@@ -210,7 +237,7 @@ body {
 }
 
 .excel-table th {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(40, 40, 40, 0.95); /* Dark grey header */
   padding: 14px 16px;
   text-align: left;
   font-weight: 600;
@@ -241,28 +268,6 @@ body {
 .cell-rwawe {
   background: rgba(255, 105, 0, 0.05);
   border-left: 3px solid var(--access-orange);
-}
-
-.access-fee-box {
-  background: #2A2A2A;
-  border: 2px solid #444;
-  border-radius: 6px;
-  padding: 20px;
-  position: relative;
-  opacity: 0.8;
-}
-
-.access-fee-box:before {
-  content: "SEGREGATED";
-  position: absolute;
-  top: -10px;
-  left: 20px;
-  background: #444;
-  color: #999;
-  font-size: 0.7rem;
-  padding: 2px 10px;
-  border-radius: 10px;
-  letter-spacing: 1px;
 }
 
 .data-label {
@@ -377,8 +382,8 @@ body {
   height: 200px;
   border-radius: 50%;
   background: conic-gradient(
-    #FF6700 0% 90%,
-    #2323ff 90% 100%
+    var(--baby-pink) 0% 90%,
+    var(--baby-blue) 90% 100%
   );
   margin-bottom: 1rem;
   position: relative;
@@ -413,16 +418,28 @@ body {
 }
 
 .board-women {
-  background: #FF6700;
+  background: var(--baby-pink);
 }
 
 .board-men {
-  background: #2323ff;
+  background: var(--baby-blue);
 }
 
 .board-text {
   flex: 2;
   padding: 2rem;
+}
+
+/* Sanskrit Verse */
+.sanskrit-verse {
+  color: var(--orange);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 3px solid var(--orange);
+  background: rgba(255, 103, 0, 0.05);
+  animation: colorCycle 15s ease-in-out infinite;
 }
 
 /* Button Styles */
@@ -461,7 +478,7 @@ button.secondary:hover {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(5, 5, 5, 0.95);
+  background: rgba(40, 40, 40, 0.95); /* Dark grey header */
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(35, 35, 255, 0.2);
 }
@@ -505,6 +522,200 @@ footer {
   color: #555;
   letter-spacing: 3px;
   border-top: 1px solid var(--line);
+  position: relative;
+}
+
+.powered-by {
+  color: var(--baby-pink);
+  font-size: 1rem;
+  letter-spacing: 4px;
+  margin: 1rem 0;
+  padding: 1rem 2rem;
+  background: rgba(255, 182, 193, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  display: inline-block;
+  border: 1px solid rgba(255, 182, 193, 0.2);
+  box-shadow: 0 8px 32px rgba(255, 182, 193, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.powered-by::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), transparent);
+  z-index: -1;
+}
+
+/* Flow Diagram Styles */
+.flow-container {
+  display: flex;
+  justify-content: center;
+  margin: 3rem 0;
+}
+
+.flow-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.flow-step {
+  background: rgba(40, 40, 40, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  width: 100%;
+  position: relative;
+}
+
+.flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.flow-number {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background: var(--baby-pink);
+  color: #000;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+  font-weight: bold;
+  margin-right: 1rem;
+}
+
+.flow-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.member-card {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.member-card.woman {
+  border-left: 3px solid var(--baby-pink);
+}
+
+.member-card.man {
+  border-left: 3px solid var(--baby-blue);
+}
+
+.member-card.advisor {
+  border-left: 3px solid var(--lemon);
+}
+
+/* Investment Flow Calculator */
+.investment-flow {
+  background: rgba(15, 15, 15, 0.95);
+  padding: 2rem;
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.flow-box {
+  background: rgba(40, 40, 40, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.flow-box h3 {
+  color: var(--lemon);
+  margin-bottom: 1rem;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+}
+
+.amount-display {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.amount-display.founding {
+  color: var(--baby-pink);
+}
+
+.amount-display.tm {
+  color: var(--lemon);
+}
+
+.amount-display.project {
+  color: var(--green);
+}
+
+.flow-arrow {
+  text-align: center;
+  font-size: 2rem;
+  color: rgba(255, 255, 255, 0.3);
+  margin: 1rem 0;
+}
+
+/* Website Link Section */
+.website-link {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(15, 15, 15, 0.95);
+  border-radius: 12px;
+  margin: 2rem 0;
+  border: 1px solid rgba(35, 35, 255, 0.1);
+}
+
+.website-link h2 {
+  color: var(--bright-white);
+  margin-bottom: 2rem;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 4px;
+}
+
+.website-link a {
+  color: var(--lemon);
+  font-size: 2rem;
+  text-decoration: none;
+  border: 2px solid var(--lemon);
+  padding: 1rem 3rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: inline-block;
+  animation: colorCycle 15s ease-in-out infinite;
+}
+
+.website-link a:hover {
+  background: var(--lemon);
+  color: #000;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(255, 255, 0, 0.2);
 }
 
 /* Responsive */
@@ -517,18 +728,28 @@ footer {
     flex-direction: column;
   }
   
-  .excel-table {
-    font-size: 0.85rem;
-  }
-  
-  .excel-table th,
-  .excel-table td {
-    padding: 8px 10px;
-  }
-  
   .nav-links {
     display: none;
   }
+  
+  .flow-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .flow-members {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .website-link a {
+    font-size: 1.5rem;
+    padding: 0.8rem 2rem;
+  }
+}
+
+/* Apply color animation to all text elements */
+h1, h2, h3, h4, h5, h6, p, li, span:not(.logo-text span):not(.red):not(.blur) {
+  animation: colorCycle 15s ease-in-out infinite;
+  transition: color 3s ease;
 }
 </style>
 </head>
@@ -546,7 +767,7 @@ footer {
       <a class="nav-link" onclick="scrollToSection('story')">Story</a>
       <a class="nav-link" onclick="scrollToSection('board')">Leadership</a>
       <a class="nav-link" onclick="scrollToSection('calculator')">Calculator</a>
-      <a class="nav-link" onclick="scrollToSection('evaluator')">Evaluator</a>
+      <a class="nav-link" onclick="scrollToSection('website')">Visit Us</a>
     </div>
   </div>
 </div>
@@ -578,7 +799,7 @@ footer {
   
   <div class="block">
     <p>
-      <span class="logo-text"><span class="b">B</span>H<span class="r">₹</span>ATHA</span> Investors Pvt Ltd serves as the institutional backbone for platform ecosystems
+      <span class="logo-text"><span class="b">B</span>H<span class="r">₹</span>ATHA</span> INNOVATIONS PVT LTD serves as the institutional backbone for platform ecosystems
     </p>
     
     <ul>
@@ -638,6 +859,12 @@ footer {
       GOVERNANCE BEFORE VELOCITY  
       <br>VISION BEFORE VALUATION
     </p>
+    
+    <div class="sanskrit-verse">
+      "यत्र नार्यस्तु पूज्यन्ते रमन्ते तत्र देवताः।"<br>
+      Where women are honored, divinity flourishes. <br>
+      — A foundation of respect and social upliftment.
+    </div>
   </div>
 </section>
 
@@ -667,504 +894,135 @@ footer {
   </div>
 </section>
 
-<!-- Calculator Section -->
+<!-- Founding Architecture Section -->
 <section id="calculator" class="story-section" style="background: rgba(15, 15, 15, 0.98);">
-  <h2>BHRATHA VENTURE STUDIO FINANCIAL CALCULATOR</h2>
+  <h2>FOUNDING ARCHITECTURE - 11 FOUNDING DIRECTORS</h2>
   
   <div class="block">
-    <p>Model the financial architecture of BHRATHA's platform investments. Access fees are segregated from project investments, ensuring institutional stability.</p>
+    <p>BH₹ATHA is opening a limited founding circle to establish its first institutional layer</p>
     
-    <!-- Calculator Container -->
-    <div class="mt-8">
-      <!-- Tabs -->
-      <div class="excel-tabs">
-        <div class="excel-tab active" onclick="switchTab('calculator')">
-          <i class="fas fa-calculator mr-2"></i>Investment Calculator
-        </div>
-        <div class="excel-tab" onclick="switchTab('project-setup')">
-          <i class="fas fa-project-diagram mr-2"></i>Project Setup
-        </div>
-        <div class="excel-tab" onclick="switchTab('results')">
-          <i class="fas fa-chart-line mr-2"></i>Results & ROI
-        </div>
-        <div class="excel-tab" onclick="switchTab('summary')">
-          <i class="fas fa-file-invoice-dollar mr-2"></i>Summary
-        </div>
-      </div>
-
-      <!-- Tab 1: Calculator -->
-      <div id="tab-calculator" class="tab-content">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-          <!-- Access Fee Section -->
-          <div class="lg:col-span-1">
-            <div class="access-fee-box mb-6">
-              <div class="flex items-center mb-4">
-                <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-400 font-bold mr-3">
-                  <i class="fas fa-lock"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-400">Access Fee</h3>
-              </div>
-              <div class="text-3xl font-bold text-gray-400 mb-2">₹1.08 Cr</div>
-              <p class="text-gray-500 text-sm mb-4">Per member • Non-refundable • Segregated Fund</p>
-              <div class="space-y-2 text-sm">
-                <div class="flex items-center">
-                  <i class="fas fa-ban text-gray-500 mr-2"></i>
-                  <span class="text-gray-400">NOT included in project investments</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-unlink text-gray-500 mr-2"></i>
-                  <span class="text-gray-400">NO ROI calculation on this amount</span>
-                </div>
-                <div class="flex items-center">
-                  <i class="fas fa-shield-alt text-gray-500 mr-2"></i>
-                  <span class="text-gray-400">Funds governance & institutional access</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Summary Stats -->
-            <div class="summary-card mb-6">
-              <div class="data-label">Total Access Fees Collected</div>
-              <div class="data-value text-gray-400" id="totalAccessFees">₹0</div>
-              <div class="subtext text-gray-500">Segregated from project capital</div>
-            </div>
-
-            <div class="summary-card">
-              <div class="data-label">Total Members</div>
-              <div class="data-value" id="totalMembers">0</div>
-              <div class="subtext">Each pays ₹1.08 Cr access fee</div>
-            </div>
-          </div>
-
-          <!-- Main Calculator -->
-          <div class="lg:col-span-2">
-            <div class="excel-sheet">
-              <div class="excel-header">
-                Member Project Investment Calculator
-                <span class="float-right text-sm font-normal text-green-400">
-                  <i class="fas fa-info-circle"></i> Only project investments generate ROI
-                </span>
-              </div>
-              
-              <div class="overflow-x-auto">
-                <table class="excel-table">
-                  <thead>
-                    <tr>
-                      <th rowspan="2" class="text-center">Member Name</th>
-                      <th rowspan="2" class="text-center">Project Investment (₹)</th>
-                      <th colspan="3" class="text-center">Allocation Percentage</th>
-                      <th colspan="3" class="text-center">Actual Investment (₹)</th>
-                      <th rowspan="2" class="text-center">Actions</th>
-                    </tr>
-                    <tr>
-                      <th class="cell-ipnotec text-center">IPNOTEC</th>
-                      <th class="cell-clubicles text-center">CLUBICLES</th>
-                      <th class="cell-rwawe text-center">RWAWE</th>
-                      <th class="cell-ipnotec text-center">IPNOTEC</th>
-                      <th class="cell-clubicles text-center">CLUBICLES</th>
-                      <th class="cell-rwawe text-center">RWAWE</th>
-                    </tr>
-                  </thead>
-                  <tbody id="calculatorTable">
-                    <!-- Rows will be added here -->
-                  </tbody>
-                  <tfoot>
-                    <tr class="bg-black bg-opacity-30">
-                      <td class="font-bold">TOTALS:</td>
-                      <td class="font-bold text-green-400" id="totalProjectInvestment">₹0</td>
-                      <td class="cell-ipnotec font-bold text-center" id="avgIpnotecPct">0%</td>
-                      <td class="cell-clubicles font-bold text-center" id="avgClubiclesPct">0%</td>
-                      <td class="cell-rwawe font-bold text-center" id="avgRwawePct">0%</td>
-                      <td class="cell-ipnotec font-bold text-green-400 text-center" id="totalIpnotec">₹0</td>
-                      <td class="cell-clubicles font-bold text-blue-400 text-center" id="totalClubicles">₹0</td>
-                      <td class="cell-rwawe font-bold text-orange-400 text-center" id="totalRwawe">₹0</td>
-                      <td></td>
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
-              
-              <div class="p-4 border-t border-gray-800">
-                <button onclick="addMemberRow()" class="btn-excel btn-excel-green w-full">
-                  <i class="fas fa-user-plus mr-2"></i>Add New Member
-                </button>
-              </div>
-            </div>
-
-            <!-- Quick Add Section -->
-            <div class="excel-sheet mt-6">
-              <div class="excel-header">Quick Add Multiple Members</div>
-              <div class="p-4">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
-                    <label class="data-label">Number of Members</label>
-                    <input type="number" id="quickMemberCount" class="excel-input" value="3" min="1" max="100">
-                  </div>
-                  <div>
-                    <label class="data-label">Average Investment (₹)</label>
-                    <input type="number" id="quickMemberInvestment" class="excel-input" value="10000000">
-                  </div>
-                  <div>
-                    <label class="data-label">Allocation Pattern</label>
-                    <select id="quickAllocationPattern" class="excel-input">
-                      <option value="balanced">Balanced (40/40/20)</option>
-                      <option value="ipnotec-heavy">IPNOTEC Heavy (60/30/10)</option>
-                      <option value="clubicles-heavy">CLUBICLES Heavy (20/60/20)</option>
-                      <option value="rwawe-heavy">RWAWE Heavy (30/30/40)</option>
-                    </select>
-                  </div>
-                </div>
-                <button onclick="addMultipleMembers()" class="btn-excel btn-excel-blue mt-4">
-                  <i class="fas fa-users mr-2"></i>Add Multiple Members
-                </button>
-              </div>
+    <div class="flow-container">
+      <div class="flow-diagram">
+        <!-- Step 1: Advisor -->
+        <div class="flow-step">
+          <div class="flow-number">0</div>
+          <h3>Advisor: BharathBholeY [TM]</h3>
+          <p>Owner - 0 Equity but Final Decision Maker</p>
+          <div class="flow-members">
+            <div class="member-card advisor">
+              <div class="text-sm">BharathBholeY</div>
+              <div class="text-xs text-lemon">TM Owner</div>
+              <div class="text-xs">Final Decision Maker</div>
+              <div class="text-xs">0% Equity</div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Tab 2: Project Setup -->
-      <div id="tab-project-setup" class="tab-content hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Scenario Selection -->
-          <div class="excel-sheet">
-            <div class="excel-header">Success Scenario Selection</div>
-            <div class="p-6">
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div class="scenario-card active" onclick="selectScenario('unicorn')" id="scenario-unicorn">
-                  <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-black font-bold mr-3">U</div>
-                    <h4 class="font-bold">Unicorn Success</h4>
-                  </div>
-                  <p class="text-sm text-gray-400 mb-3">Market dominance, exponential growth</p>
-                  <div class="text-green-400 font-bold">Expected ROI: 30-50%+</div>
-                </div>
-                
-                <div class="scenario-card" onclick="selectScenario('medium')" id="scenario-medium">
-                  <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-black font-bold mr-3">M</div>
-                    <h4 class="font-bold">Medium Success</h4>
-                  </div>
-                  <p class="text-sm text-gray-400 mb-3">Sustainable growth, market validation</p>
-                  <div class="text-blue-400 font-bold">Expected ROI: 15-25%</div>
-                </div>
-                
-                <div class="scenario-card" onclick="selectScenario('conservative')" id="scenario-conservative">
-                  <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-black font-bold mr-3">C</div>
-                    <h4 class="font-bold">Conservative Case</h4>
-                  </div>
-                  <p class="text-sm text-gray-400 mb-3">Slow start, steady growth</p>
-                  <div class="text-orange-400 font-bold">Expected ROI: 5-15%</div>
-                </div>
-              </div>
-
-              <div class="mb-4">
-                <label class="data-label">Scenario Description</label>
-                <p id="scenarioDescription" class="text-gray-300">Market dominance, exponential growth with high EBITDA margins</p>
-              </div>
+        
+        <!-- Step 2: Founding Directors -->
+        <div class="flow-step">
+          <div class="flow-number">1-10</div>
+          <h3>10 Founding Directors: 8 Women & 2 Men</h3>
+          <p>Each with 10% Equity - Entry: ₹1.08 Crores (Director's Fee for Lifetime)</p>
+          <div class="flow-members">
+            <div class="member-card woman">
+              <div class="text-sm">Director 1</div>
+              <div class="text-xs text-baby-pink">Woman</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
             </div>
-          </div>
-
-          <!-- Project Requirements -->
-          <div class="excel-sheet">
-            <div class="excel-header">Project Capital Requirements & EBITDA</div>
-            <div class="p-6">
-              <div class="space-y-6">
-                <!-- IPNOTEC -->
-                <div class="cell-ipnotec p-4 rounded">
-                  <div class="flex justify-between items-center mb-4">
-                    <h4 class="font-bold text-lg">IPNOTEC</h4>
-                    <span class="text-sm bg-gray-800 px-3 py-1 rounded">Member Equity: 9%</span>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <label class="data-label">Capital Required</label>
-                      <div class="text-2xl font-bold text-green-400">₹10 Cr</div>
-                    </div>
-                    <div>
-                      <label class="data-label">Current EBITDA %</label>
-                      <div class="flex items-center">
-                        <input type="number" id="ebitdaIpnotec" class="excel-input" value="35" min="0" max="100" step="0.1">
-                        <span class="ml-2">%</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-sm mb-1">
-                      <span>Funded:</span>
-                      <span class="font-bold" id="fundedIpnotec">₹0 (0%)</span>
-                    </div>
-                    <div class="progress-bar">
-                      <div id="progressIpnotec" class="progress-fill bg-green-500" style="width: 0%"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- CLUBICLES -->
-                <div class="cell-clubicles p-4 rounded">
-                  <div class="flex justify-between items-center mb-4">
-                    <h4 class="font-bold text-lg">CLUBICLES</h4>
-                    <span class="text-sm bg-gray-800 px-3 py-1 rounded">Member Equity: 27%</span>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <label class="data-label">Capital Required</label>
-                      <div class="text-2xl font-bold text-blue-400">₹7.5 Cr</div>
-                    </div>
-                    <div>
-                      <label class="data-label">Current EBITDA %</label>
-                      <div class="flex items-center">
-                        <input type="number" id="ebitdaClubicles" class="excel-input" value="25" min="0" max="100" step="0.1">
-                        <span class="ml-2">%</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-sm mb-1">
-                      <span>Funded:</span>
-                      <span class="font-bold" id="fundedClubicles">₹0 (0%)</span>
-                    </div>
-                    <div class="progress-bar">
-                      <div id="progressClubicles" class="progress-fill bg-blue-500" style="width: 0%"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- RWAWE -->
-                <div class="cell-rwawe p-4 rounded">
-                  <div class="flex justify-between items-center mb-4">
-                    <h4 class="font-bold text-lg">RWAWE</h4>
-                    <span class="text-sm bg-gray-800 px-3 py-1 rounded">Member Equity: 3%</span>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <label class="data-label">Capital Required</label>
-                      <div class="text-2xl font-bold text-orange-400">₹5 Cr</div>
-                    </div>
-                    <div>
-                      <label class="data-label">Current EBITDA %</label>
-                      <div class="flex items-center">
-                        <input type="number" id="ebitdaRwawe" class="excel-input" value="40" min="0" max="100" step="0.1">
-                        <span class="ml-2">%</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="flex justify-between text-sm mb-1">
-                      <span>Funded:</span>
-                      <span class="font-bold" id="fundedRwawe">₹0 (0%)</span>
-                    </div>
-                    <div class="progress-bar">
-                      <div id="progressRwawe" class="progress-fill bg-orange-500" style="width: 0%"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="member-card woman">
+              <div class="text-sm">Director 2</div>
+              <div class="text-xs text-baby-pink">Woman</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
+            </div>
+            <div class="member-card woman">
+              <div class="text-sm">Director 3</div>
+              <div class="text-xs text-baby-pink">Woman</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
+            </div>
+            <div class="member-card woman">
+              <div class="text-sm">Director 4</div>
+              <div class="text-xs text-baby-pink">Woman</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
+            </div>
+            <div class="member-card woman">
+              <div class="text-sm">Director 5</div>
+              <div class="text-xs text-baby-pink">Woman</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
+            </div>
+            <div class="member-card woman">
+              <div class="text-sm">Director 6</div>
+              <div class="text-xs text-baby-pink">Woman</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
+            </div>
+            <div class="member-card woman">
+              <div class="text-sm">Director 7</div>
+              <div class="text-xs text-baby-pink">Woman</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
+            </div>
+            <div class="member-card woman">
+              <div class="text-sm">Director 8</div>
+              <div class="text-xs text-baby-pink">Woman</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
+            </div>
+            <div class="member-card man">
+              <div class="text-sm">Director 9</div>
+              <div class="text-xs text-baby-blue">Man</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
+            </div>
+            <div class="member-card man">
+              <div class="text-sm">Director 10</div>
+              <div class="text-xs text-baby-blue">Man</div>
+              <div class="text-xs">10% Equity</div>
+              <div class="text-xs">₹1.08 Cr</div>
             </div>
           </div>
         </div>
-
-        <!-- Calculate Button -->
-        <div class="text-center mt-8">
-          <button onclick="calculateReturns()" class="btn-excel btn-excel-green px-12 py-4 text-lg">
-            <i class="fas fa-calculator mr-2"></i>CALCULATE RETURNS
-          </button>
-        </div>
-      </div>
-
-      <!-- Tab 3: Results -->
-      <div id="tab-results" class="tab-content hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-          <!-- Summary Metrics -->
-          <div class="summary-card">
-            <div class="data-label">Average Member ROI</div>
-            <div class="data-value value-green" id="avgMemberROI">0%</div>
-            <div class="subtext">On project investments only</div>
-          </div>
-          <div class="summary-card">
-            <div class="data-label">Total Annual Payout</div>
-            <div class="data-value value-blue" id="totalAnnualPayout">₹0</div>
-            <div class="subtext">Before platform fee</div>
-          </div>
-          <div class="summary-card">
-            <div class="data-label">Platform Fee (1.08%)</div>
-            <div class="data-value value-orange" id="platformFee">₹0</div>
-            <div class="subtext">BHRATHA's revenue share</div>
-          </div>
-        </div>
-
-        <!-- Member ROI Table -->
-        <div class="excel-sheet mb-8">
-          <div class="excel-header">Member ROI Analysis</div>
-          <div class="overflow-x-auto">
-            <table class="excel-table">
-              <thead>
-                <tr>
-                  <th>Member</th>
-                  <th>Project Investment</th>
-                  <th>Annual Payout</th>
-                  <th>Platform Fee</th>
-                  <th>Net Payout</th>
-                  <th>ROI on Projects</th>
-                  <th>Breakeven Years</th>
-                </tr>
-              </thead>
-              <tbody id="roiTable">
-                <!-- ROI data will be loaded here -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Project Profit Distribution -->
-        <div class="excel-sheet">
-          <div class="excel-header">Project Profit Distribution</div>
-          <div class="p-6">
-            <div id="projectProfitChart" class="space-y-6">
-              <!-- Project profit bars will be loaded here -->
+        
+        <!-- Step 3: Projects -->
+        <div class="flow-step">
+          <div class="flow-number">→</div>
+          <h3>Projects Phase 1</h3>
+          <p>With this investment, Phase 1 of all projects begins:</p>
+          <div class="flow-members">
+            <div class="member-card" style="border-left: 3px solid var(--green);">
+              <div class="text-sm">BHRATHA</div>
+              <div class="text-xs">Institutional Backbone</div>
+            </div>
+            <div class="member-card" style="border-left: 3px solid var(--green);">
+              <div class="text-sm">IPNOTEC</div>
+              <div class="text-xs">Future Institutions</div>
+            </div>
+            <div class="member-card" style="border-left: 3px solid var(--green);">
+              <div class="text-sm">CLUBICLES</div>
+              <div class="text-xs">Co-working Spaces</div>
+            </div>
+            <div class="member-card" style="border-left: 3px solid var(--green);">
+              <div class="text-sm">RWAWE</div>
+              <div class="text-xs">Citizen Tech Networks</div>
             </div>
           </div>
+          <p class="mt-4">Once steady phase is achieved, next phase opens for 100 members</p>
         </div>
-      </div>
-
-      <!-- Tab 4: Summary -->
-      <div id="tab-summary" class="tab-content hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Capital Summary -->
-          <div class="excel-sheet">
-            <div class="excel-header">Capital Summary</div>
-            <div class="p-6">
-              <div class="space-y-6">
-                <div>
-                  <div class="flex justify-between items-center mb-2">
-                    <span class="text-gray-400">Total Access Fees</span>
-                    <span class="text-2xl font-bold text-gray-400" id="summaryAccessFees">₹0</span>
-                  </div>
-                  <div class="text-sm text-gray-500 mb-4">Segregated fund for institutional operations</div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between items-center mb-2">
-                    <span class="text-gray-300">Total Project Investments</span>
-                    <span class="text-2xl font-bold text-green-400" id="summaryProjectInvestments">₹0</span>
-                  </div>
-                  <div class="text-sm text-gray-400 mb-4">Generates ROI for members</div>
-                </div>
-
-                <div class="pt-4 border-t border-gray-800">
-                  <div class="flex justify-between items-center mb-2">
-                    <span class="text-lg font-bold">Total Capital Pool</span>
-                    <span class="text-3xl font-bold text-gold" id="summaryTotalPool">₹0</span>
-                  </div>
-                  <div class="text-sm text-gray-400">Access Fees + Project Investments</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project Funding Status -->
-          <div class="excel-sheet">
-            <div class="excel-header">Project Funding Status</div>
-            <div class="p-6">
-              <div class="space-y-4">
-                <div>
-                  <div class="flex justify-between mb-1">
-                    <span class="font-bold">IPNOTEC</span>
-                    <span class="text-green-400" id="statusIpnotec">0% Funded</span>
-                  </div>
-                  <div class="progress-bar">
-                    <div id="summaryProgressIpnotec" class="progress-fill bg-green-500" style="width: 0%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between mb-1">
-                    <span class="font-bold">CLUBICLES</span>
-                    <span class="text-blue-400" id="statusClubicles">0% Funded</span>
-                  </div>
-                  <div class="progress-bar">
-                    <div id="summaryProgressClubicles" class="progress-fill bg-blue-500" style="width: 0%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between mb-1">
-                    <span class="font-bold">RWAWE</span>
-                    <span class="text-orange-400" id="statusRwawe">0% Funded</span>
-                  </div>
-                  <div class="progress-bar">
-                    <div id="summaryProgressRwawe" class="progress-fill bg-orange-500" style="width: 0%"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Key Insights -->
-        <div class="excel-sheet mt-6">
-          <div class="excel-header">Key Financial Insights</div>
-          <div class="p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h4 class="font-bold mb-4 text-green-400">Project Investment Returns</h4>
-                <ul class="space-y-3">
-                  <li class="flex items-start">
-                    <i class="fas fa-check-circle text-green-400 mt-1 mr-3"></i>
-                    <span>ROI calculated ONLY on project investments</span>
-                  </li>
-                  <li class="flex items-start">
-                    <i class="fas fa-check-circle text-green-400 mt-1 mr-3"></i>
-                    <span>Access fee provides lifetime institutional access</span>
-                  </li>
-                  <li class="flex items-start">
-                    <i class="fas fa-check-circle text-green-400 mt-1 mr-3"></i>
-                    <span>Platform fee (1.08%) only on successful payouts</span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="font-bold mb-4 text-blue-400">Capital Structure Benefits</h4>
-                <ul class="space-y-3">
-                  <li class="flex items-start">
-                    <i class="fas fa-shield-alt text-blue-400 mt-1 mr-3"></i>
-                    <span>Access fees fund operations without pressure for returns</span>
-                  </li>
-                  <li class="flex items-start">
-                    <i class="fas fa-handshake text-blue-400 mt-1 mr-3"></i>
-                    <span>Win-win alignment through success-based platform fee</span>
-                  </li>
-                  <li class="flex items-start">
-                    <i class="fas fa-infinity text-blue-400 mt-1 mr-3"></i>
-                    <span>Long-term institutional building, not short-term exits</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+        
+        <!-- Step 4: Future Phase -->
+        <div class="flow-step">
+          <div class="flow-number">→</div>
+          <h3>Future Members Phase</h3>
+          <p>100 Members per phase: 70 Women (70%) & 30 Men (30%)</p>
+          <p>Each member invests ₹1.08 Crores as one unit</p>
+          <p>10.8% of each investment goes to Bharath BholeY as TM Owner</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="story-section">
-  <h2>FOUNDING ARCHITECTURE</h2>
-  
-  <div class="block">
-    <p>
-      <span class="logo-text"><span class="b">B</span>H<span class="r">₹</span>ATHA</span> is opening a limited founding circle to establish its first institutional layer
-    </p>
-    
-    <ul>
-      <li>Strategic founding custodians</li>
-      <li>Long horizon capital participation</li>
-      <li>Platform first deployment</li>
-      <li>Protected governance design</li>
-      <li>90% women, 10% men board composition</li>
-      <li>Permanent custodianship framework</li>
-    </ul>
     
     <p class="red">
       SCARCITY IS NOT LIMITATION  
@@ -1173,95 +1031,281 @@ footer {
   </div>
 </section>
 
-<section id="evaluator" class="story-section">
-  <h2>PRIVATE EVALUATION</h2>
+<!-- Investment Flow Calculator -->
+<section class="story-section">
+  <h2>INVESTMENT FLOW CALCULATOR</h2>
   
   <div class="block">
-    <p><span class="logo-text"><span class="b">B</span>H<span class="r">₹</span>ATHA</span> is not publicly open</p>
+    <p>Calculate how investments flow through the BHRATHA ecosystem and understand the distribution mechanism.</p>
     
-    <p>
-      Participation is through a private evaluator process. We seek alignment with individuals and institutions who understand that true value creation happens over generations, not quarters.
-    </p>
-    
-    <p class="red">
-      THIS IS NOT AN APPLICATION  
-      <br>IT IS AN ALIGNMENT ASSESSMENT
-    </p>
-    
-    <button onclick="window.location.href='https://www.bhratha.ltd'">
-      ENTER EVALUATOR
-    </button>
+    <div class="investment-flow">
+      <div class="flow-grid">
+        <!-- Founding Phase -->
+        <div class="flow-box">
+          <h3>FOUNDING PHASE</h3>
+          <div class="mb-4">
+            <div class="data-label">Total Founding Directors</div>
+            <div class="data-value">10 Directors</div>
+          </div>
+          <div class="mb-4">
+            <div class="data-label">Gender Composition</div>
+            <div class="flex items-center mt-2">
+              <div class="w-1/2 text-center">
+                <div class="text-baby-pink">8 Women</div>
+                <div class="text-sm">(80%)</div>
+              </div>
+              <div class="w-1/2 text-center">
+                <div class="text-baby-blue">2 Men</div>
+                <div class="text-sm">(20%)</div>
+              </div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="data-label">Investment per Director</div>
+            <div class="amount-display founding">₹1.08 Cr</div>
+          </div>
+          <div class="mb-4">
+            <div class="data-label">Total Founding Investment</div>
+            <input type="number" id="foundationTotal" class="excel-input" value="108000000" onchange="calculateFlow()">
+          </div>
+        </div>
+        
+        <!-- TM Owner Distribution -->
+        <div class="flow-box">
+          <h3>TM OWNER DISTRIBUTION</h3>
+          <div class="mb-4">
+            <div class="data-label">Bharath BholeY [TM]</div>
+            <div class="text-sm mb-2">Final Decision Maker • 0% Equity</div>
+          </div>
+          <div class="mb-4">
+            <div class="data-label">Percentage to TM Owner</div>
+            <div class="data-value">10.8%</div>
+          </div>
+          <div class="mb-4">
+            <div class="data-label">Amount to TM Owner</div>
+            <div class="amount-display tm" id="tmAmount">₹11,664,000</div>
+          </div>
+        </div>
+        
+        <!-- Project Allocation -->
+        <div class="flow-box">
+          <h3>PROJECT ALLOCATION</h3>
+          <div class="mb-4">
+            <div class="data-label">Remaining for Projects</div>
+            <div class="amount-display project" id="projectAmount">₹96,336,000</div>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between">
+                <span>BHRATHA (Operations)</span>
+                <span id="bhrathaAlloc">₹24,084,000</span>
+              </div>
+              <div class="progress-bar mt-1">
+                <div class="progress-fill bg-green-500" style="width: 25%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between">
+                <span>IPNOTEC</span>
+                <span id="ipnotecAlloc">₹24,084,000</span>
+              </div>
+              <div class="progress-bar mt-1">
+                <div class="progress-fill bg-green-500" style="width: 25%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between">
+                <span>CLUBICLES</span>
+                <span id="clubiclesAlloc">₹24,084,000</span>
+              </div>
+              <div class="progress-bar mt-1">
+                <div class="progress-fill bg-blue-500" style="width: 25%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between">
+                <span>RWAWE</span>
+                <span id="rwaweAlloc">₹24,084,000</span>
+              </div>
+              <div class="progress-bar mt-1">
+                <div class="progress-fill bg-orange-500" style="width: 25%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Future Phase Calculator -->
+      <div class="flow-box mt-6">
+        <h3>FUTURE PHASE CALCULATOR</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <div class="data-label">Future Members per Phase</div>
+            <input type="number" id="futureMembers" class="excel-input" value="100" min="1" max="200" onchange="calculateFuturePhase()">
+          </div>
+          <div>
+            <div class="data-label">Gender Composition</div>
+            <div class="flex space-x-4 mt-2">
+              <div>
+                <label class="text-sm">Women</label>
+                <input type="number" id="womenPercent" class="excel-input" value="70" min="0" max="100" onchange="calculateFuturePhase()">
+              </div>
+              <div>
+                <label class="text-sm">Men</label>
+                <input type="number" id="menPercent" class="excel-input" value="30" min="0" max="100" onchange="calculateFuturePhase()">
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="data-label">Investment per Member</div>
+            <div class="amount-display founding mt-2">₹1.08 Cr</div>
+          </div>
+        </div>
+        
+        <!-- Results -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div class="summary-card">
+            <div class="data-label">Total Future Investment</div>
+            <div class="data-value value-gold" id="futureTotal">₹108 Cr</div>
+            <div class="subtext">100 members × ₹1.08 Cr</div>
+          </div>
+          <div class="summary-card">
+            <div class="data-label">TM Owner Share (10.8%)</div>
+            <div class="data-value value-lemon" id="futureTMSplit">₹11.66 Cr</div>
+            <div class="subtext">Distributed to Bharath BholeY</div>
+          </div>
+          <div class="summary-card">
+            <div class="data-label">Women Members</div>
+            <div class="data-value text-baby-pink" id="womenCount">70</div>
+            <div class="subtext">70% of total members</div>
+          </div>
+          <div class="summary-card">
+            <div class="data-label">Men Members</div>
+            <div class="data-value text-baby-blue" id="menCount">30</div>
+            <div class="subtext">30% of total members</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Reset and Calculate Buttons -->
+      <div class="flex justify-center space-x-4 mt-8">
+        <button onclick="resetCalculator()" class="btn-excel">
+          <i class="fas fa-redo mr-2"></i>Reset Calculator
+        </button>
+        <button onclick="calculateAll()" class="btn-excel btn-excel-green">
+          <i class="fas fa-calculator mr-2"></i>Calculate All
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Website Link Section -->
+<section id="website" class="story-section">
+  <div class="website-link">
+    <h2>VISIT OUR OFFICIAL WEBSITE</h2>
+    <a href="https://www.bhratha.ltd" target="_blank">www.bhratha.ltd</a>
+    <p class="mt-4">True value creation happens over generations, not quarters
+</p>
   </div>
 </section>
 
 <footer>
-  <span class="logo-text"><span class="b">B</span>H<span class="r">₹</span>ATHA</span> INVESTORS PVT LTD.
+  <span class="logo-text"><span class="b">B</span>H<span class="r">₹</span>ATHA</span> INNOVATIONS PVT LTD.
   <br>
   <span style="color: #555; font-size: 0.6rem; letter-spacing: 2px;">
-    A WOMAN-LED INSTITUTIONAL COLLECTIVE | 90% WOMEN, 10% MEN BOARD | FOUNDATIONS BEFORE SCALE
   </span>
+  <div class="mt-4">
+    <div class="powered-by">
+      POWERED BY IPNOTEC
+    </div>
+  </div>
 </footer>
 
 <script>
-// Global variables
-let members = [];
-let currentScenario = 'unicorn';
-let memberCounter = 1;
+// Format currency in Indian format
+function formatCurrency(amount) {
+  if (!amount) return '₹0';
+  
+  if (amount >= 10000000) {
+    return '₹' + (amount / 10000000).toFixed(2) + ' Cr';
+  } else if (amount >= 100000) {
+    return '₹' + (amount / 100000).toFixed(2) + ' L';
+  } else {
+    return '₹' + amount.toLocaleString('en-IN');
+  }
+}
 
-// Initialize with sample data
-function initCalculator() {
-  members = [
-    {
-      id: 1,
-      name: "Member 1",
-      projectInvestment: 10000000, // 1 Cr
-      ipnotecPct: 40,
-      clubiclesPct: 40,
-      rwawePct: 20
-    },
-    {
-      id: 2,
-      name: "Member 2",
-      projectInvestment: 15000000, // 1.5 Cr
-      ipnotecPct: 50,
-      clubiclesPct: 30,
-      rwawePct: 20
-    },
-    {
-      id: 3,
-      name: "Member 3",
-      projectInvestment: 8000000, // 80 L
-      ipnotecPct: 30,
-      clubiclesPct: 50,
-      rwawePct: 20
-    }
-  ];
+// Format number with commas
+function formatNumber(num) {
+  return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+// Calculate investment flow
+function calculateFlow() {
+  const foundationTotal = parseInt(document.getElementById('foundationTotal').value) || 108000000;
   
-  memberCounter = 4;
-  renderCalculatorTable();
-  updateSummary();
-  selectScenario('unicorn');
+  // Calculate TM Owner share (10.8%)
+  const tmAmount = foundationTotal * 0.108;
+  document.getElementById('tmAmount').textContent = formatCurrency(tmAmount);
   
-  // Style scenario cards
-  document.querySelectorAll('.scenario-card').forEach(card => {
-    card.style.cursor = 'pointer';
-    card.style.padding = '1rem';
-    card.style.border = '1px solid rgba(255,255,255,0.1)';
-    card.style.borderRadius = '6px';
-    card.style.transition = 'all 0.3s ease';
-    card.onmouseover = function() {
-      this.style.transform = 'translateY(-2px)';
-      this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
-    };
-    card.onmouseout = function() {
-      this.style.transform = 'translateY(0)';
-      this.style.boxShadow = 'none';
-    };
-  });
+  // Calculate remaining for projects
+  const projectAmount = foundationTotal - tmAmount;
+  document.getElementById('projectAmount').textContent = formatCurrency(projectAmount);
   
-  // Set initial active scenario card
-  document.getElementById('scenario-unicorn').style.background = 'rgba(57, 255, 20, 0.05)';
-  document.getElementById('scenario-unicorn').style.borderColor = 'var(--profit-green)';
+  // Calculate project allocations (25% each)
+  const projectAlloc = projectAmount / 4;
+  document.getElementById('bhrathaAlloc').textContent = formatCurrency(projectAlloc);
+  document.getElementById('ipnotecAlloc').textContent = formatCurrency(projectAlloc);
+  document.getElementById('clubiclesAlloc').textContent = formatCurrency(projectAlloc);
+  document.getElementById('rwaweAlloc').textContent = formatCurrency(projectAlloc);
+}
+
+// Calculate future phase
+function calculateFuturePhase() {
+  const futureMembers = parseInt(document.getElementById('futureMembers').value) || 100;
+  const womenPercent = parseInt(document.getElementById('womenPercent').value) || 70;
+  const menPercent = parseInt(document.getElementById('menPercent').value) || 30;
+  
+  // Ensure percentages sum to 100
+  const totalPercent = womenPercent + menPercent;
+  if (totalPercent !== 100) {
+    document.getElementById('womenPercent').value = 70;
+    document.getElementById('menPercent').value = 30;
+    alert('Percentages must sum to 100%');
+    return;
+  }
+  
+  // Calculate counts
+  const womenCount = Math.round(futureMembers * (womenPercent / 100));
+  const menCount = futureMembers - womenCount;
+  
+  document.getElementById('womenCount').textContent = womenCount;
+  document.getElementById('menCount').textContent = menCount;
+  
+  // Calculate total investment
+  const totalInvestment = futureMembers * 10800000; // 1.08 Crores each
+  document.getElementById('futureTotal').textContent = formatCurrency(totalInvestment);
+  
+  // Calculate TM Owner share
+  const futureTMSplit = totalInvestment * 0.108;
+  document.getElementById('futureTMSplit').textContent = formatCurrency(futureTMSplit);
+}
+
+// Calculate all
+function calculateAll() {
+  calculateFlow();
+  calculateFuturePhase();
+}
+
+// Reset calculator
+function resetCalculator() {
+  document.getElementById('foundationTotal').value = 108000000;
+  document.getElementById('futureMembers').value = 100;
+  document.getElementById('womenPercent').value = 70;
+  document.getElementById('menPercent').value = 30;
+  
+  calculateAll();
 }
 
 // Scroll to section
@@ -1277,574 +1321,9 @@ function scrollToSection(sectionId) {
   }
 }
 
-// Switch tabs
-function switchTab(tabName) {
-  // Hide all tabs
-  document.querySelectorAll('.tab-content').forEach(tab => {
-    tab.classList.add('hidden');
-  });
-  
-  // Remove active class from all tabs
-  document.querySelectorAll('.excel-tab').forEach(tab => {
-    tab.classList.remove('active');
-  });
-  
-  // Show selected tab
-  document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-  
-  // Add active class to clicked tab
-  event.target.closest('.excel-tab').classList.add('active');
-  
-  // If switching to results tab and no calculation done yet, calculate
-  if (tabName === 'results' && members.length > 0) {
-    calculateReturns();
-  }
-}
-
-// Render calculator table
-function renderCalculatorTable() {
-  const tableBody = document.getElementById('calculatorTable');
-  tableBody.innerHTML = '';
-  
-  members.forEach(member => {
-    const ipnotecInvestment = member.projectInvestment * (member.ipnotecPct / 100);
-    const clubiclesInvestment = member.projectInvestment * (member.clubiclesPct / 100);
-    const rwaweInvestment = member.projectInvestment * (member.rwawePct / 100);
-    
-    const row = document.createElement('tr');
-    row.innerHTML = `
-      <td>
-        <input type="text" class="excel-input" value="${member.name}" 
-               onchange="updateMemberName(${member.id}, this.value)">
-      </td>
-      <td>
-        <input type="number" class="excel-input text-right" value="${member.projectInvestment}" 
-               onchange="updateMemberInvestment(${member.id}, this.value)" 
-               onkeyup="updateInvestmentsFromTotal(${member.id})">
-      </td>
-      
-      <!-- Percentage Inputs -->
-      <td class="cell-ipnotec">
-        <div class="flex items-center justify-center">
-          <input type="number" class="excel-input excel-input-small text-right" 
-                 value="${member.ipnotecPct}" min="0" max="100"
-                 onchange="updateMemberPercentage(${member.id}, 'ipnotec', this.value)"
-                 onkeyup="updateInvestmentsFromPercentages(${member.id})">
-          <span class="ml-1">%</span>
-        </div>
-      </td>
-      <td class="cell-clubicles">
-        <div class="flex items-center justify-center">
-          <input type="number" class="excel-input excel-input-small text-right" 
-                 value="${member.clubiclesPct}" min="0" max="100"
-                 onchange="updateMemberPercentage(${member.id}, 'clubicles', this.value)"
-                 onkeyup="updateInvestmentsFromPercentages(${member.id})">
-          <span class="ml-1">%</span>
-        </div>
-      </td>
-      <td class="cell-rwawe">
-        <div class="flex items-center justify-center">
-          <input type="number" class="excel-input excel-input-small text-right" 
-                 value="${member.rwawePct}" min="0" max="100"
-                 onchange="updateMemberPercentage(${member.id}, 'rwawe', this.value)"
-                 onkeyup="updateInvestmentsFromPercentages(${member.id})">
-          <span class="ml-1">%</span>
-        </div>
-      </td>
-      
-      <!-- Actual Investments (Calculated) -->
-      <td class="cell-ipnotec text-green-400 font-mono text-center">
-        ${formatCurrency(ipnotecInvestment)}
-      </td>
-      <td class="cell-clubicles text-blue-400 font-mono text-center">
-        ${formatCurrency(clubiclesInvestment)}
-      </td>
-      <td class="cell-rwawe text-orange-400 font-mono text-center">
-        ${formatCurrency(rwaweInvestment)}
-      </td>
-      
-      <td class="text-center">
-        <button class="btn-excel px-3 py-1 text-sm" onclick="removeMember(${member.id})">
-          <i class="fas fa-trash"></i>
-        </button>
-      </td>
-    `;
-    tableBody.appendChild(row);
-  });
-  
-  updateSummary();
-}
-
-// Add new member row
-function addMemberRow() {
-  const newMember = {
-    id: memberCounter++,
-    name: `Member ${memberCounter - 1}`,
-    projectInvestment: 0,
-    ipnotecPct: 0,
-    clubiclesPct: 0,
-    rwawePct: 0
-  };
-  
-  members.push(newMember);
-  renderCalculatorTable();
-}
-
-// Add multiple members
-function addMultipleMembers() {
-  const count = parseInt(document.getElementById('quickMemberCount').value) || 3;
-  const investment = parseInt(document.getElementById('quickMemberInvestment').value) || 10000000;
-  const pattern = document.getElementById('quickAllocationPattern').value;
-  
-  let ipnotecPct, clubiclesPct, rwawePct;
-  
-  switch(pattern) {
-    case 'balanced':
-      ipnotecPct = 40; clubiclesPct = 40; rwawePct = 20;
-      break;
-    case 'ipnotec-heavy':
-      ipnotecPct = 60; clubiclesPct = 30; rwawePct = 10;
-      break;
-    case 'clubicles-heavy':
-      ipnotecPct = 20; clubiclesPct = 60; rwawePct = 20;
-      break;
-    case 'rwawe-heavy':
-      ipnotecPct = 30; clubiclesPct = 30; rwawePct = 40;
-      break;
-    default:
-      ipnotecPct = 40; clubiclesPct = 40; rwawePct = 20;
-  }
-  
-  for (let i = 0; i < count; i++) {
-    const newMember = {
-      id: memberCounter++,
-      name: `Member ${memberCounter - 1}`,
-      projectInvestment: investment,
-      ipnotecPct: ipnotecPct,
-      clubiclesPct: clubiclesPct,
-      rwawePct: rwawePct
-    };
-    
-    members.push(newMember);
-  }
-  
-  renderCalculatorTable();
-}
-
-// Remove member
-function removeMember(id) {
-  members = members.filter(member => member.id !== id);
-  renderCalculatorTable();
-}
-
-// Update member name
-function updateMemberName(id, name) {
-  const member = members.find(m => m.id === id);
-  if (member) member.name = name;
-}
-
-// Update member total investment
-function updateMemberInvestment(id, value) {
-  const member = members.find(m => m.id === id);
-  if (member) {
-    member.projectInvestment = parseFloat(value) || 0;
-    renderCalculatorTable();
-  }
-}
-
-// Update member percentage
-function updateMemberPercentage(id, project, value) {
-  const member = members.find(m => m.id === id);
-  if (member) {
-    const pctValue = parseFloat(value) || 0;
-    member[`${project}Pct`] = Math.min(100, Math.max(0, pctValue));
-    
-    // Normalize percentages
-    normalizePercentages(id);
-    renderCalculatorTable();
-  }
-}
-
-// Normalize percentages to sum to 100
-function normalizePercentages(id) {
-  const member = members.find(m => m.id === id);
-  if (!member) return;
-  
-  const total = member.ipnotecPct + member.clubiclesPct + member.rwawePct;
-  
-  if (total > 100) {
-    member.ipnotecPct = (member.ipnotecPct / total) * 100;
-    member.clubiclesPct = (member.clubiclesPct / total) * 100;
-    member.rwawePct = (member.rwawePct / total) * 100;
-  }
-}
-
-// Update investments from total (when percentage changes)
-function updateInvestmentsFromPercentages(id) {
-  // Re-render will handle this
-  renderCalculatorTable();
-}
-
-// Update investments from total (when total changes)
-function updateInvestmentsFromTotal(id) {
-  // Re-render will handle this
-  renderCalculatorTable();
-}
-
-// Update summary
-function updateSummary() {
-  // Calculate totals
-  let totalProjectInvestment = 0;
-  let totalIpnotec = 0;
-  let totalClubicles = 0;
-  let totalRwawe = 0;
-  
-  members.forEach(member => {
-    totalProjectInvestment += member.projectInvestment;
-    totalIpnotec += member.projectInvestment * (member.ipnotecPct / 100);
-    totalClubicles += member.projectInvestment * (member.clubiclesPct / 100);
-    totalRwawe += member.projectInvestment * (member.rwawePct / 100);
-  });
-  
-  // Calculate average percentages
-  const avgIpnotecPct = members.length > 0 ? 
-    members.reduce((sum, m) => sum + m.ipnotecPct, 0) / members.length : 0;
-  const avgClubiclesPct = members.length > 0 ? 
-    members.reduce((sum, m) => sum + m.clubiclesPct, 0) / members.length : 0;
-  const avgRwawePct = members.length > 0 ? 
-    members.reduce((sum, m) => sum + m.rwawePct, 0) / members.length : 0;
-  
-  // Update table footer
-  document.getElementById('totalProjectInvestment').textContent = formatCurrency(totalProjectInvestment);
-  document.getElementById('avgIpnotecPct').textContent = avgIpnotecPct.toFixed(1) + '%';
-  document.getElementById('avgClubiclesPct').textContent = avgClubiclesPct.toFixed(1) + '%';
-  document.getElementById('avgRwawePct').textContent = avgRwawePct.toFixed(1) + '%';
-  document.getElementById('totalIpnotec').textContent = formatCurrency(totalIpnotec);
-  document.getElementById('totalClubicles').textContent = formatCurrency(totalClubicles);
-  document.getElementById('totalRwawe').textContent = formatCurrency(totalRwawe);
-  
-  // Update access fees
-  const totalAccessFees = members.length * 10800000;
-  document.getElementById('totalAccessFees').textContent = formatCurrency(totalAccessFees);
-  document.getElementById('summaryAccessFees').textContent = formatCurrency(totalAccessFees);
-  document.getElementById('totalMembers').textContent = members.length;
-  
-  // Update project funding progress
-  const ipnotecProgress = Math.min(100, (totalIpnotec / 100000000) * 100);
-  const clubiclesProgress = Math.min(100, (totalClubicles / 75000000) * 100);
-  const rwaweProgress = Math.min(100, (totalRwawe / 50000000) * 100);
-  
-  document.getElementById('fundedIpnotec').textContent = formatCurrency(totalIpnotec) + ` (${ipnotecProgress.toFixed(1)}%)`;
-  document.getElementById('fundedClubicles').textContent = formatCurrency(totalClubicles) + ` (${clubiclesProgress.toFixed(1)}%)`;
-  document.getElementById('fundedRwawe').textContent = formatCurrency(totalRwawe) + ` (${rwaweProgress.toFixed(1)}%)`;
-  
-  document.getElementById('progressIpnotec').style.width = ipnotecProgress + '%';
-  document.getElementById('progressClubicles').style.width = clubiclesProgress + '%';
-  document.getElementById('progressRwawe').style.width = rwaweProgress + '%';
-  
-  // Update summary page progress
-  document.getElementById('summaryProgressIpnotec').style.width = ipnotecProgress + '%';
-  document.getElementById('summaryProgressClubicles').style.width = clubiclesProgress + '%';
-  document.getElementById('summaryProgressRwawe').style.width = rwaweProgress + '%';
-  
-  document.getElementById('statusIpnotec').textContent = ipnotecProgress.toFixed(1) + '% Funded';
-  document.getElementById('statusClubicles').textContent = clubiclesProgress.toFixed(1) + '% Funded';
-  document.getElementById('statusRwawe').textContent = rwaweProgress.toFixed(1) + '% Funded';
-  
-  // Update summary cards
-  document.getElementById('summaryProjectInvestments').textContent = formatCurrency(totalProjectInvestment);
-  document.getElementById('summaryTotalPool').textContent = formatCurrency(totalAccessFees + totalProjectInvestment);
-}
-
-// Select scenario
-function selectScenario(scenario) {
-  currentScenario = scenario;
-  
-  // Update UI
-  document.querySelectorAll('.scenario-card').forEach(card => {
-    card.style.background = '';
-    card.style.borderColor = '';
-  });
-  
-  const activeCard = document.getElementById(`scenario-${scenario}`);
-  if (activeCard) {
-    activeCard.style.background = scenario === 'unicorn' ? 'rgba(57, 255, 20, 0.05)' : 
-                                 scenario === 'medium' ? 'rgba(0, 112, 255, 0.05)' : 
-                                 'rgba(255, 105, 0, 0.05)';
-    activeCard.style.borderColor = scenario === 'unicorn' ? 'var(--profit-green)' : 
-                                   scenario === 'medium' ? 'var(--platform-blue)' : 
-                                   'var(--access-orange)';
-  }
-  
-  // Set EBITDA values based on scenario
-  switch(scenario) {
-    case 'unicorn':
-      document.getElementById('ebitdaIpnotec').value = 35;
-      document.getElementById('ebitdaClubicles').value = 25;
-      document.getElementById('ebitdaRwawe').value = 40;
-      document.getElementById('scenarioDescription').textContent = 'Market dominance, exponential growth with high EBITDA margins';
-      break;
-    case 'medium':
-      document.getElementById('ebitdaIpnotec').value = 25;
-      document.getElementById('ebitdaClubicles').value = 18;
-      document.getElementById('ebitdaRwawe').value = 30;
-      document.getElementById('scenarioDescription').textContent = 'Sustainable growth, market validation with moderate EBITDA margins';
-      break;
-    case 'conservative':
-      document.getElementById('ebitdaIpnotec').value = 18;
-      document.getElementById('ebitdaClubicles').value = 15;
-      document.getElementById('ebitdaRwawe').value = 25;
-      document.getElementById('scenarioDescription').textContent = 'Slow start, steady growth with conservative EBITDA margins';
-      break;
-  }
-}
-
-// Calculate returns
-function calculateReturns() {
-  if (members.length === 0) {
-    alert('Please add at least one member to calculate returns.');
-    return;
-  }
-  
-  // Get EBITDA values
-  const ebitdaIpnotec = parseFloat(document.getElementById('ebitdaIpnotec').value) / 100;
-  const ebitdaClubicles = parseFloat(document.getElementById('ebitdaClubicles').value) / 100;
-  const ebitdaRwawe = parseFloat(document.getElementById('ebitdaRwawe').value) / 100;
-  
-  // Calculate total investments per project
-  const totalInvestments = {
-    ipnotec: members.reduce((sum, m) => sum + (m.projectInvestment * (m.ipnotecPct / 100)), 0),
-    clubicles: members.reduce((sum, m) => sum + (m.projectInvestment * (m.clubiclesPct / 100)), 0),
-    rwawe: members.reduce((sum, m) => sum + (m.projectInvestment * (m.rwawePct / 100)), 0)
-  };
-  
-  // Project revenue assumptions (based on scenario)
-  let revenues = {};
-  switch(currentScenario) {
-    case 'unicorn':
-      revenues = { ipnotec: 500000000, clubicles: 300000000, rwawe: 200000000 };
-      break;
-    case 'medium':
-      revenues = { ipnotec: 250000000, clubicles: 150000000, rwawe: 100000000 };
-      break;
-    case 'conservative':
-      revenues = { ipnotec: 150000000, clubicles: 100000000, rwawe: 75000000 };
-      break;
-  }
-  
-  // Adjust revenue based on funding
-  const adjustedRevenues = {
-    ipnotec: revenues.ipnotec * Math.min(1, totalInvestments.ipnotec / 100000000),
-    clubicles: revenues.clubicles * Math.min(1, totalInvestments.clubicles / 75000000),
-    rwawe: revenues.rwawe * Math.min(1, totalInvestments.rwawe / 50000000)
-  };
-  
-  // Calculate project profits
-  const projectProfits = {
-    ipnotec: (adjustedRevenues.ipnotec * ebitdaIpnotec) * 0.8, // After 20% tax
-    clubicles: (adjustedRevenues.clubicles * ebitdaClubicles) * 0.8,
-    rwawe: (adjustedRevenues.rwawe * ebitdaRwawe) * 0.8
-  };
-  
-  // Member equity percentages
-  const memberEquity = {
-    ipnotec: 0.09, // 9%
-    clubicles: 0.27, // 27%
-    rwawe: 0.03 // 3%
-  };
-  
-  // Member profit pools
-  const memberProfitPools = {
-    ipnotec: projectProfits.ipnotec * memberEquity.ipnotec,
-    clubicles: projectProfits.clubicles * memberEquity.clubicles,
-    rwawe: projectProfits.rwawe * memberEquity.rwawe
-  };
-  
-  // Calculate member payouts
-  const memberResults = [];
-  let totalPayoutBeforeFee = 0;
-  let totalPlatformFee = 0;
-  let totalPayoutAfterFee = 0;
-  let totalROI = 0;
-  
-  members.forEach(member => {
-    const memberInvestments = {
-      ipnotec: member.projectInvestment * (member.ipnotecPct / 100),
-      clubicles: member.projectInvestment * (member.clubiclesPct / 100),
-      rwawe: member.projectInvestment * (member.rwawePct / 100)
-    };
-    
-    // Calculate payout from each project
-    let payoutBeforeFee = 0;
-    
-    ['ipnotec', 'clubicles', 'rwawe'].forEach(project => {
-      if (totalInvestments[project] > 0 && memberInvestments[project] > 0) {
-        const memberShare = memberInvestments[project] / totalInvestments[project];
-        payoutBeforeFee += memberProfitPools[project] * memberShare;
-      }
-    });
-    
-    const platformFee = payoutBeforeFee * 0.0108; // 1.08%
-    const payoutAfterFee = payoutBeforeFee - platformFee;
-    const roi = member.projectInvestment > 0 ? payoutAfterFee / member.projectInvestment : 0;
-    const breakevenYears = payoutAfterFee > 0 ? (member.projectInvestment / payoutAfterFee).toFixed(1) : 'N/A';
-    
-    totalPayoutBeforeFee += payoutBeforeFee;
-    totalPlatformFee += platformFee;
-    totalPayoutAfterFee += payoutAfterFee;
-    totalROI += roi;
-    
-    memberResults.push({
-      name: member.name,
-      projectInvestment: member.projectInvestment,
-      payoutBeforeFee: payoutBeforeFee,
-      platformFee: platformFee,
-      payoutAfterFee: payoutAfterFee,
-      roi: roi,
-      breakevenYears: breakevenYears
-    });
-  });
-  
-  // Display results
-  displayResults(memberResults, totalPayoutBeforeFee, totalPlatformFee, totalPayoutAfterFee, totalROI / members.length);
-  displayProjectProfitChart(projectProfits, memberProfitPools);
-  
-  // Switch to results tab
-  switchTab('results');
-}
-
-// Display results in table
-function displayResults(memberResults, totalPayout, totalPlatformFee, totalPayoutAfterFee, avgROI) {
-  const roiTable = document.getElementById('roiTable');
-  roiTable.innerHTML = '';
-  
-  memberResults.forEach(result => {
-    const row = document.createElement('tr');
-    row.innerHTML = `
-      <td class="font-bold">${result.name}</td>
-      <td class="text-green-400">${formatCurrency(result.projectInvestment)}</td>
-      <td>${formatCurrency(result.payoutBeforeFee)}</td>
-      <td class="text-orange-400">${formatCurrency(result.platformFee)}</td>
-      <td class="font-bold text-green-400">${formatCurrency(result.payoutAfterFee)}</td>
-      <td class="${result.roi >= 0.2 ? 'value-green' : result.roi >= 0 ? 'value-blue' : 'value-red'} font-bold">
-        ${(result.roi * 100).toFixed(2)}%
-      </td>
-      <td>${result.breakevenYears}</td>
-    `;
-    roiTable.appendChild(row);
-  });
-  
-  // Update summary metrics
-  document.getElementById('avgMemberROI').textContent = (avgROI * 100).toFixed(2) + '%';
-  document.getElementById('totalAnnualPayout').textContent = formatCurrency(totalPayout);
-  document.getElementById('platformFee').textContent = formatCurrency(totalPlatformFee);
-}
-
-// Display project profit chart
-function displayProjectProfitChart(projectProfits, memberProfitPools) {
-  const container = document.getElementById('projectProfitChart');
-  container.innerHTML = '';
-  
-  const projects = [
-    { key: 'ipnotec', name: 'IPNOTEC', color: 'green', memberEquity: '9%' },
-    { key: 'clubicles', name: 'CLUBICLES', color: 'blue', memberEquity: '27%' },
-    { key: 'rwawe', name: 'RWAWE', color: 'orange', memberEquity: '3%' }
-  ];
-  
-  projects.forEach(project => {
-    const profit = projectProfits[project.key];
-    const memberPool = memberProfitPools[project.key];
-    const bhrathaShare = profit - memberPool;
-    
-    const div = document.createElement('div');
-    div.className = `cell-${project.key} p-4 rounded`;
-    div.innerHTML = `
-      <div class="flex justify-between items-center mb-4">
-        <h4 class="font-bold text-lg">${project.name}</h4>
-        <span class="text-sm bg-gray-800 px-3 py-1 rounded">Member Equity: ${project.memberEquity}</span>
-      </div>
-      
-      <div class="mb-4">
-        <div class="flex justify-between text-sm mb-1">
-          <span>Total Profit:</span>
-          <span class="font-bold">${formatCurrency(profit)}</span>
-        </div>
-        <div class="progress-bar mb-4">
-          <div class="progress-fill bg-${project.color}-500" style="width: 100%"></div>
-        </div>
-      </div>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <div class="data-label">Member Profit Pool</div>
-          <div class="data-value text-green-400">${formatCurrency(memberPool)}</div>
-          <div class="subtext">Distributed to investors</div>
-        </div>
-        <div>
-          <div class="data-label">BHRATHA Profit Share</div>
-          <div class="data-value text-${project.color}-400">${formatCurrency(bhrathaShare)}</div>
-          <div class="subtext">Retained for operations & growth</div>
-        </div>
-      </div>
-    `;
-    container.appendChild(div);
-  });
-}
-
-// Format currency in Indian format
-function formatCurrency(amount) {
-  if (!amount) return '₹0';
-  
-  if (amount >= 10000000) {
-    return '₹' + (amount / 10000000).toFixed(2) + ' Cr';
-  } else if (amount >= 100000) {
-    return '₹' + (amount / 100000).toFixed(2) + ' L';
-  } else {
-    return '₹' + amount.toLocaleString('en-IN');
-  }
-}
-
-// Reset calculator
-function resetCalculator() {
-  if (confirm('Are you sure you want to reset all data?')) {
-    members = [];
-    memberCounter = 1;
-    renderCalculatorTable();
-    selectScenario('unicorn');
-    switchTab('calculator');
-  }
-}
-
-// Export to CSV
-function exportToCSV() {
-  if (members.length === 0) {
-    alert('No data to export.');
-    return;
-  }
-  
-  let csv = 'BHRATHA Venture Studio Financial Model\n\n';
-  csv += 'Member,Project Investment,IPNOTEC %,CLUBICLES %,RWAWE %,IPNOTEC Investment,CLUBICLES Investment,RWAWE Investment\n';
-  
-  members.forEach(member => {
-    csv += `${member.name},${member.projectInvestment},${member.ipnotecPct},${member.clubiclesPct},${member.rwawePct},`;
-    csv += `${member.projectInvestment * (member.ipnotecPct / 100)},`;
-    csv += `${member.projectInvestment * (member.clubiclesPct / 100)},`;
-    csv += `${member.projectInvestment * (member.rwawePct / 100)}\n`;
-  });
-  
-  const blob = new Blob([csv], { type: 'text/csv' });
-  const url = window.URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'bhratha_financial_model.csv';
-  a.click();
-  
-  window.URL.revokeObjectURL(url);
-}
-
 // Initialize on load
 document.addEventListener('DOMContentLoaded', function() {
-  initCalculator();
+  calculateAll();
   
   // Add smooth scrolling to navigation links
   document.querySelectorAll('.nav-link').forEach(link => {
@@ -1853,6 +1332,20 @@ document.addEventListener('DOMContentLoaded', function() {
       const targetId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
       scrollToSection(targetId);
     });
+  });
+  
+  // Style member cards
+  document.querySelectorAll('.member-card').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.style.transition = 'all 0.3s ease';
+    card.onmouseover = function() {
+      this.style.transform = 'translateY(-5px)';
+      this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+    };
+    card.onmouseout = function() {
+      this.style.transform = 'translateY(0)';
+      this.style.boxShadow = 'none';
+    };
   });
 });
 </script>
